@@ -11,7 +11,7 @@ end
 
 local config = function()
   require('window-picker').setup({
-    -- hint = 'floating-big-letter',
+    hint = 'floating-big-letter',
     selection_chars = '1234567890ABC',
     -- picker_config = {
     --   use_winbar = 'always'

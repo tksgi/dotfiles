@@ -108,10 +108,24 @@ vim.api.nvim_exec2(
 )
 
 vim.api.nvim_del_keymap('n', 'Y')
-vim.api.nvim_set_keymap("n", "<F1>", '<cmd>e ~/ghq/github.com/tksgi/dotfiles/nvim/init.lua<cr>', { noremap = true, desc = '<F1>でinit.luaを開く' })
-vim.api.nvim_set_keymap("n", "<F2>", '<cmd>e ~/ghq/github.com/tksgi/dotfiles/nvim/lua/<cr>', { noremap = true, desc = '<F2>でluaディレクトリを開く' })
+vim.api.nvim_set_keymap("n", "<F1>", '<cmd>e ~/dotfiles/nvim/init.lua<cr>', { noremap = true, desc = '<F1>でinit.luaを開く' })
+vim.api.nvim_set_keymap("n", "<F2>", '<cmd>e ~/dotfiles/nvim/lua/<cr>', { noremap = true, desc = '<F2>でluaディレクトリを開く' })
 
 
+-- カラースキームが変更されても背景透過の設定を保持
+-- vim.api.nvim_create_autocmd("ColorScheme", {
+--   pattern = "*",
+--   callback = function()
+--     vim.api.nvim_set_hl(0, "Normal", { bg = "NONE", ctermbg = "NONE" })
+--     vim.api.nvim_set_hl(0, "NormalFloat", { bg = "NONE", ctermbg = "NONE" })
+--     vim.api.nvim_set_hl(0, "NormalNC", { bg = "NONE", ctermbg = "NONE" })
+--     vim.api.nvim_set_hl(0, "SignColumn", { bg = "NONE", ctermbg = "NONE" })
+--     vim.api.nvim_set_hl(0, "EndOfBuffer", { bg = "NONE", ctermbg = "NONE" })
+--     vim.api.nvim_set_hl(0, "LineNr", { bg = "NONE", ctermbg = "NONE" })
+--     vim.api.nvim_set_hl(0, "Folded", { bg = "NONE", ctermbg = "NONE" })
+--     vim.api.nvim_set_hl(0, "NonText", { bg = "NONE", ctermbg = "NONE" })
+--   end,
+-- })
 -- Neovide用の設定
 function NeovideConfig()
   if vim.g.neovide then
@@ -147,7 +161,6 @@ vim.api.nvim_create_autocmd({ "UIEnter" }, {
   pattern = "*",
   callback = NeovideConfig,
 })
-
 
 
 require 'plugin-config'

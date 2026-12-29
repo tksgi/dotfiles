@@ -50,6 +50,7 @@ local spec = {
     'orgmode'
   },
   build = ":TSUpdate",
-  config = config,
+  config = true,
+  -- config = config,
 }
 return spec
